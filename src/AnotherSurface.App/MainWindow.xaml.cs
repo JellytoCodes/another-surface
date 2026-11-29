@@ -58,6 +58,7 @@ public partial class MainWindow : Window
     private bool _initialized;
     private bool _runtimeRefreshInProgress;
     private bool _runtimeClosing;
+    private bool _importingWallpapers;
     private bool _updatingPlaybackControls;
     private bool _refreshingDisplays;
     private readonly Dictionary<string, DisplayInfo> _displayStateCache =
@@ -1093,6 +1094,7 @@ public partial class MainWindow : Window
 
     private async void AddFileButton_Click(object sender, RoutedEventArgs eventArgs)
     {
+        if (_runtimeClosing || _importingWallpapers) return;
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
             Title = "월페이퍼 추가",
@@ -1100,12 +1102,83 @@ public partial class MainWindow : Window
                 "지원 월페이퍼|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.mp4;*.webm|" +
                 "이미지|*.jpg;*.jpeg;*.png;*.bmp;*.gif|" +
                 "영상|*.mp4;*.webm",
-            CheckFileExists = true
+            CheckFileExists = true,
+            Multiselect = true
         };
 
         if (dialog.ShowDialog(this) == true)
         {
-            await AddWallpaperPathAsync(dialog.FileName);
+            await AddWallpaperPathsAsync(dialog.FileNames);
+        }
+    }
+
+    private static bool IsSupportedWallpaperFile(string path)
+    {
+        try
+        {
+            WallpaperValidator.DetectKind(path);
+            return true;
+        }
+        catch (Exception exception) when (exception is IOException or
+            UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            return false;
+        }
+    }
+
+    private void WallpaperPage_PreviewDragOver(object sender, System.Windows.DragEventArgs e)
+    {
+        // Handle the preview event so child controls (including the search box)
+        // cannot consume Explorer's file drop as text or request a move.
+        e.Handled = true;
+        e.Effects = !_runtimeClosing && !_importingWallpapers &&
+            (e.AllowedEffects & System.Windows.DragDropEffects.Copy) != 0 &&
+            e.Data.GetData(System.Windows.DataFormats.FileDrop) is string[] paths &&
+            paths.Any(IsSupportedWallpaperFile)
+                ? System.Windows.DragDropEffects.Copy
+                : System.Windows.DragDropEffects.None;
+    }
+
+    private async void WallpaperPage_PreviewDrop(object sender, System.Windows.DragEventArgs e)
+    {
+        e.Handled = true;
+        e.Effects = System.Windows.DragDropEffects.None;
+        if (_runtimeClosing || _importingWallpapers ||
+            (e.AllowedEffects & System.Windows.DragDropEffects.Copy) == 0 ||
+            e.Data.GetData(System.Windows.DataFormats.FileDrop) is not string[] paths) return;
+
+        e.Effects = paths.Any(IsSupportedWallpaperFile)
+            ? System.Windows.DragDropEffects.Copy : System.Windows.DragDropEffects.None;
+        await AddWallpaperPathsAsync(paths);
+    }
+
+    private async Task AddWallpaperPathsAsync(IEnumerable<string> paths)
+    {
+        if (_runtimeClosing || _importingWallpapers) return;
+        _importingWallpapers = true;
+        AddFileButton.IsEnabled = false;
+        try
+        {
+            var skipped = 0;
+            foreach (var path in paths.Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                if (_runtimeClosing) break;
+                if (!IsSupportedWallpaperFile(path))
+                {
+                    skipped++;
+                    continue;
+                }
+
+                await AddWallpaperPathAsync(path);
+            }
+
+            if (skipped > 0 && !_runtimeClosing)
+                HomeStatusText.Text = $"추가 작업 완료 · 지원하지 않거나 찾을 수 없는 파일/폴더 {skipped}개를 건너뛰었습니다.";
+        }
+        finally
+        {
+            _importingWallpapers = false;
+            AddFileButton.IsEnabled = true;
         }
     }
 

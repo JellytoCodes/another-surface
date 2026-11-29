@@ -111,7 +111,9 @@
         </Border>
 
         <Grid Grid.Column="1" Margin="34,28">
-            <Grid x:Name="WallpaperPage">
+            <Grid x:Name="WallpaperPage" Background="Transparent" AllowDrop="True"
+                  PreviewDragOver="WallpaperPage_PreviewDragOver"
+                  PreviewDrop="WallpaperPage_PreviewDrop">
                 <Grid.Resources>
                     <Style x:Key="WallpaperSelectionItem" TargetType="ListBoxItem">
                         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
@@ -182,10 +184,12 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Margin="0,0,12,0">
                         <TextBlock Text="월페이퍼" FontSize="30" FontWeight="Bold"/>
+                        <TextBlock Text="이미지·영상 파일을 여기에 끌어다 놓아 추가하세요."
+                                   Foreground="{StaticResource MutedTextBrush}" Margin="0,4,0,0"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal"
                                 HorizontalAlignment="Right" VerticalAlignment="Center">
-                        <Button Content="+ 파일 추가" Click="AddFileButton_Click" Margin="0,0,8,0"/>
+                        <Button x:Name="AddFileButton" Content="+ 파일 추가" Click="AddFileButton_Click" Margin="0,0,8,0"/>
                     </StackPanel>
                 </Grid>
 
