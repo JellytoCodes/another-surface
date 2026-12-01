@@ -197,19 +197,9 @@ internal sealed class WidgetEditingOverlayWindow : Window
 
     internal void ApplyDesktopZOrder()
     {
-        if (_handle == nint.Zero || _desktopHandle == nint.Zero)
-        {
-            return;
-        }
         // Place the frame immediately above the desktop, below normal apps.
         // A bottom-most frame would be hidden under Explorer's icon hit surface.
-        var predecessor = NativeMethods.GetWindow(_desktopHandle, NativeMethods.GwHwndPrevious);
-        if (predecessor == _handle)
-        {
-            return;
-        }
-        NativeMethods.SetWindowPos(_handle, predecessor, 0, 0, 0, 0,
-            NativeMethods.SwpNoActivate | NativeMethods.SwpNoMove | NativeMethods.SwpNoSize);
+        DesktopOverlayOrder.PlaceAboveIcons(_handle, _desktopHandle);
     }
 
     internal void CloseSafely()

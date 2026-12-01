@@ -1,6 +1,7 @@
 <Window x:Class="AnotherSurface.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:AnotherSurface.App"
         Title="Another Surface"
         Icon="pack://application:,,,/Assets/Brand/another-surface-app.ico"
         Width="1160"
@@ -48,7 +49,8 @@
                                FontSize="12"/>
                 </StackPanel>
 
-                <StackPanel Grid.Row="2">
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
                     <Button x:Name="WallpaperNavigationButton" Tag="Selected"
                             Style="{StaticResource NavigationButton}"
                             AutomationProperties.Name="월페이퍼" Click="WallpaperNavigation_Click">
@@ -74,6 +76,16 @@
                             <TextBlock Text="Dock" Margin="13,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
+                    <Button x:Name="NotesNavigationButton" Style="{StaticResource NavigationButton}"
+                            AutomationProperties.Name="메모" Click="NotesNavigation_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Grid Width="48" Height="48">
+                                <Border Background="#FFF2C4" BorderBrush="#C5A55D" BorderThickness="1" CornerRadius="5" Margin="4,4,2,2"/>
+                                <Image Source="pack://application:,,,/Assets/Brand/Memo/idle.png" Margin="4,1,6,3" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            </Grid>
+                            <TextBlock Text="메모" Margin="13,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
                     <Button x:Name="SettingsNavigationButton" Style="{StaticResource NavigationButton}"
                             AutomationProperties.Name="설정" Click="SettingsNavigation_Click">
                         <StackPanel Orientation="Horizontal">
@@ -83,7 +95,7 @@
                         </StackPanel>
                     </Button>
                 </StackPanel>
-
+                </ScrollViewer>
                 <StackPanel Grid.Row="3">
                     <Border Background="{StaticResource SurfaceBrush}"
                             BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
@@ -1032,6 +1044,18 @@
                 </ScrollViewer>
             </Grid>
 
+            <Grid x:Name="NotesPage" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <DockPanel Margin="0,0,0,18">
+                    <TextBlock Text="메모" FontSize="30" FontWeight="Bold"/>
+                    <CheckBox x:Name="ShowMemoCharacter" Content="바탕화면에 초미 표시" HorizontalAlignment="Right"
+                              VerticalAlignment="Center" Click="ShowMemoCharacter_Click"/>
+                </DockPanel>
+                <local:NotesPanel x:Name="PageNotes" Grid.Row="1"/>
+            </Grid>
             <Grid x:Name="SettingsPage" Visibility="Collapsed">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>

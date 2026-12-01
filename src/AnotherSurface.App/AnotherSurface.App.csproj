@@ -11,7 +11,7 @@
     <Product>Another Surface</Product>
     <Title>Another Surface</Title>
     <AssemblyTitle>Another Surface</AssemblyTitle>
-    <Description>월페이퍼, 위젯, Dock을 관리하는 Windows 데스크톱 앱</Description>
+    <Description>월페이퍼, 위젯, Dock과 초미 메모를 관리하는 Windows 데스크톱 앱</Description>
     <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -23,9 +23,9 @@
     <!-- WPF owns startup; WinForms is used only for tray/dialog integration.
          DPI must be declared before WPF creates HWNDs, not via WinForms startup. -->
     <NoWarn>$(NoWarn);WFAC010</NoWarn>
-    <Version>1.0.2</Version>
-    <FileVersion>1.0.2.0</FileVersion>
-    <AssemblyVersion>1.0.2.0</AssemblyVersion>
+    <Version>1.1.0</Version>
+    <FileVersion>1.1.0.0</FileVersion>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -38,11 +38,12 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
     <Content Include="Assets\Brand\**\*"
-             Exclude="Assets\Brand\another-surface-app.ico">
+             Exclude="Assets\Brand\another-surface-app.ico;Assets\Brand\Memo\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <!-- Share the EXE artwork with WPF and NotifyIcon without a loose-file dependency. -->
     <Resource Include="Assets\Brand\another-surface-app.ico" />
+    <Resource Include="Assets\Brand\Memo\*.png" />
   </ItemGroup>
 
 </Project>

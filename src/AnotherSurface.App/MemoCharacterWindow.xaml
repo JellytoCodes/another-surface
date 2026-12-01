@@ -1,0 +1,25 @@
+<Window x:Class="AnotherSurface.App.MemoCharacterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:AnotherSurface.App"
+        Title="초미 메모" Width="80" Height="80" WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False" ShowActivated="False"
+        WindowStartupLocation="Manual" MouseEnter="Character_Enter" MouseLeave="Character_Leave"
+        Deactivated="Character_Deactivated" PreviewKeyDown="Character_KeyDown">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="80"/>
+        </Grid.RowDefinitions>
+        <Grid x:Name="Balloon" Visibility="Collapsed" VerticalAlignment="Bottom">
+            <local:NotesPanel x:Name="BubbleNotes" MaxHeight="255" MinHeight="96"
+                              PreviewMouseLeftButtonDown="Balloon_MouseDown"/>
+        </Grid>
+        <Grid x:Name="Pet" Grid.Row="1" Width="80" HorizontalAlignment="Left" Background="#01FFFFFF"
+              MouseLeftButtonUp="Pet_Click" Cursor="Hand" AutomationProperties.Name="초미 메모">
+            <Polygon x:Name="Tail" Visibility="Collapsed" Points="0,0 15,0 8,9" Fill="#FFFBED"
+                     Width="15" Height="9" VerticalAlignment="Top" HorizontalAlignment="Center"/>
+            <Image x:Name="Sprite" Stretch="Uniform" Margin="0,6,0,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+        </Grid>
+    </Grid>
+</Window>

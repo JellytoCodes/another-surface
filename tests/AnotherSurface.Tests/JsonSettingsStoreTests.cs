@@ -5,6 +5,31 @@ namespace AnotherSurface.Tests;
 public sealed class JsonSettingsStoreTests
 {
     [Fact]
+    public async Task LoadAsync_MigratesUntitledLegacyMemosOnceAndPreservesTheirContents()
+    {
+        var directory = Directory.CreateTempSubdirectory("AnotherSurfaceNotes-");
+        try
+        {
+            var path = Path.Combine(directory.FullName, "settings.json");
+            await File.WriteAllTextAsync(path, """
+                {"SchemaVersion":19,"Notes":["첫 줄\n둘째 줄",""],"ShowMemoCharacter":false}
+                """);
+            var store = new JsonSettingsStore(path);
+            var settings = await store.LoadAsync();
+            Assert.Equal(new MemoNote(1, "", "첫 줄\n둘째 줄", DateTimeOffset.MinValue), settings.Memos[0]);
+            Assert.Equal(2, settings.Memos[1].Number);
+            Assert.False(settings.ShowMemoCharacter);
+
+            settings.Memos = [];
+            await store.SaveAsync(settings);
+            var reloaded = await store.LoadAsync();
+            Assert.Empty(reloaded.Memos);
+            Assert.Equal(2, reloaded.LastMemoNumber);
+        }
+        finally { directory.Delete(recursive: true); }
+    }
+
+    [Fact]
     public async Task SaveAndLoad_RoundTripsSettingsAndEnums()
     {
         var directory = Path.Combine(
@@ -19,6 +44,12 @@ public sealed class JsonSettingsStoreTests
             {
                 RestoreOnStartup = false,
                 LaunchAtWindowsLogin = true,
+                Memos = [
+                    new MemoNote(2, "일정", "오늘 볼 메모\n두 번째 줄", DateTimeOffset.UtcNow),
+                    new MemoNote(1, "", "다음 메모", DateTimeOffset.MinValue)
+                ],
+                LastMemoNumber = 3,
+                ShowMemoCharacter = false,
                 SelectedMonitorId = "DISPLAY1",
                 Dock = new DockSettings
                 {
@@ -168,6 +199,9 @@ public sealed class JsonSettingsStoreTests
 
             Assert.False(restored.RestoreOnStartup);
             Assert.True(restored.LaunchAtWindowsLogin);
+            Assert.Equal(original.Memos, restored.Memos);
+            Assert.Equal(3, restored.LastMemoNumber);
+            Assert.False(restored.ShowMemoCharacter);
             Assert.Equal("DISPLAY1", restored.SelectedMonitorId);
             Assert.Equal(WallpaperFit.Stretch, restored.Playback.Fit);
             Assert.False(restored.Playback.IsMuted);

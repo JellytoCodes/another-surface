@@ -95,6 +95,7 @@ public partial class MainWindow : Window
             QuickSlotRuntimeService_StateChanged;
         _settings = settings;
         _settingsStore = settingsStore;
+        InitializeNotes();
         _wallpaperController = wallpaperController;
         _monitorService = monitorService;
         _systemShortcutService = systemShortcutService;
@@ -151,6 +152,7 @@ public partial class MainWindow : Window
         }
 
         _runtimeClosing = true;
+        CloseNotes();
         _libraryLifetime.Cancel();
         Interlocked.Exchange(
                 ref _wallpaperApplyCancellation,
@@ -289,6 +291,7 @@ public partial class MainWindow : Window
                 DockBottomMarginComboBox.SelectedItem = 12;
             }
             _initialized = true;
+            UpdateMemoCharacter();
             await SaveAndRefreshWidgetsAsync();
             if (IsVisible)
             {
@@ -730,11 +733,13 @@ public partial class MainWindow : Window
         WallpaperPage.Visibility = Visibility.Collapsed;
         WidgetsPage.Visibility = Visibility.Collapsed;
         DockPage.Visibility = Visibility.Collapsed;
+        NotesPage.Visibility = Visibility.Collapsed;
         SettingsPage.Visibility = Visibility.Collapsed;
         page.Visibility = Visibility.Visible;
         WallpaperNavigationButton.Tag = page == WallpaperPage ? "Selected" : null;
         WidgetsNavigationButton.Tag = page == WidgetsPage ? "Selected" : null;
         DockNavigationButton.Tag = page == DockPage ? "Selected" : null;
+        NotesNavigationButton.Tag = page == NotesPage ? "Selected" : null;
         SettingsNavigationButton.Tag = page == SettingsPage ? "Selected" : null;
         UpdatePreviewResources();
     }
@@ -750,6 +755,9 @@ public partial class MainWindow : Window
 
     private void SettingsNavigation_Click(object sender, RoutedEventArgs eventArgs)
         => ShowPage(SettingsPage);
+
+    private void NotesNavigation_Click(object sender, RoutedEventArgs eventArgs)
+        => ShowPage(NotesPage);
 
     private async void ApplyCardButton_Click(object sender, RoutedEventArgs eventArgs)
     {

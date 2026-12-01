@@ -729,6 +729,8 @@ public sealed class WidgetSettings
                 MidpointRounding.AwayFromZero) * gridSize);
 }
 
+public sealed record MemoNote(long Number, string Title, string Text, DateTimeOffset UpdatedAt);
+
 public sealed class AppSettings
 {
     public const int CurrentSchemaVersion = 19;
@@ -740,6 +742,11 @@ public sealed class AppSettings
     public List<DisplayWallpaperProfile> DisplayWallpapers { get; set; } = [];
     public WidgetSettings Widgets { get; set; } = new();
     public DockSettings Dock { get; set; } = new();
+    public MemoNote[] Memos { get; set; } = [];
+    public long LastMemoNumber { get; set; }
+    [JsonPropertyName("Notes"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string[]? LegacyNotes { get; set; }
+    public bool ShowMemoCharacter { get; set; } = true;
     public bool RestoreOnStartup { get; set; } = true;
     public bool LaunchAtWindowsLogin { get; set; }
 

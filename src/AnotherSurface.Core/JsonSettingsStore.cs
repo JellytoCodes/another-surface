@@ -45,6 +45,15 @@ public sealed class JsonSettingsStore : ISettingsStore
 
             // Keep older local settings usable as new optional sections are added.
             var sourceSchemaVersion = settings.SchemaVersion;
+            settings.Memos ??= [];
+            if (settings.Memos.Length == 0 && settings.LegacyNotes is { Length: > 0 } legacy)
+            {
+                settings.Memos = legacy.Select((body, index) =>
+                    new MemoNote(index + 1, "", body ?? "", DateTimeOffset.MinValue)).ToArray();
+            }
+            settings.LegacyNotes = null;
+            settings.LastMemoNumber = Math.Max(settings.LastMemoNumber,
+                settings.Memos.Select(note => note.Number).DefaultIfEmpty().Max());
             settings.Library ??= [];
             settings.Playback ??= new PlaybackOptions();
             settings.DisplayWallpapers ??= [];
