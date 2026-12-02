@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBrush" Color="#171F20"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#202B2C"/>
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#2B3B3B"/>
+    <SolidColorBrush x:Key="SidebarBrush" Color="#192727"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#405252"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#8CD6CA"/>
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#294843"/>
+    <SolidColorBrush x:Key="AccentBorderBrush" Color="#5E9790"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#142A27"/>
+    <SolidColorBrush x:Key="TextBrush" Color="#F0F3EE"/>
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#B7C6C3"/>
+    <SolidColorBrush x:Key="ButtonBrush" Color="#31413F"/>
+    <SolidColorBrush x:Key="InputBrush" Color="#172324"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="#503440"/>
+    <SolidColorBrush x:Key="DangerTextBrush" Color="#FFB6CA"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="#F4C67D"/>
+    <SolidColorBrush x:Key="PreviewBrush" Color="#403C48"/>
+    <SolidColorBrush x:Key="DockSurfaceBrush" Color="#D9E7F4F0"/>
+    <SolidColorBrush x:Key="DockBorderBrush" Color="#AA82BFB6"/>
+    <SolidColorBrush x:Key="NoteBrush" Color="#322F29"/>
+    <SolidColorBrush x:Key="NoteBorderBrush" Color="#655B48"/>
+</ResourceDictionary>

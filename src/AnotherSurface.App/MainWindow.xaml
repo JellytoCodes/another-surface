@@ -1,5 +1,7 @@
 <Window x:Class="AnotherSurface.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        FontFamily="{x:Static win:AppTypography.Family}"
+        xmlns:win="clr-namespace:AnotherSurface.Windows;assembly=AnotherSurface.Windows"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:AnotherSurface.App"
         Title="Another Surface"
@@ -9,8 +11,8 @@
         MinWidth="1000"
         MinHeight="700"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource WindowBrush}"
-        Foreground="{StaticResource TextBrush}"
+        Background="{DynamicResource WindowBrush}"
+        Foreground="{DynamicResource TextBrush}"
         UseLayoutRounding="True"
         Loaded="Window_Loaded"
         Closing="Window_Closing">
@@ -21,8 +23,8 @@
         </Grid.ColumnDefinitions>
 
         <Border Grid.Column="0"
-                Background="{StaticResource SidebarBrush}"
-                BorderBrush="{StaticResource BorderBrush}"
+                Background="{DynamicResource SidebarBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="0,0,1,0">
             <Grid Margin="18,24,18,20">
                 <Grid.RowDefinitions>
@@ -41,11 +43,11 @@
                                FontSize="21"
                                HorizontalAlignment="Center"
                                FontWeight="Bold"
-                               Foreground="{StaticResource TextBrush}"/>
+                               Foreground="{DynamicResource TextBrush}"/>
                     <TextBlock x:Name="VersionText"
                                HorizontalAlignment="Center"
                                Margin="0,7,0,0"
-                               Foreground="{StaticResource MutedTextBrush}"
+                               Foreground="{DynamicResource MutedTextBrush}"
                                FontSize="12"/>
                 </StackPanel>
 
@@ -97,14 +99,14 @@
                 </StackPanel>
                 </ScrollViewer>
                 <StackPanel Grid.Row="3">
-                    <Border Background="{StaticResource SurfaceBrush}"
-                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                    <Border Background="{DynamicResource SurfaceBrush}"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                             CornerRadius="12"
                             Padding="14">
                         <StackPanel>
                             <TextBlock Text="월페이퍼 상태"
                                        FontSize="11"
-                                       Foreground="{StaticResource MutedTextBrush}"/>
+                                       Foreground="{DynamicResource MutedTextBrush}"/>
                             <TextBlock x:Name="SidebarStatusText"
                                        Text="중지됨"
                                        TextWrapping="Wrap"
@@ -115,8 +117,8 @@
                     <Button Content="Another Surface 종료"
                             Margin="0,10,0,0"
                             Padding="12,9"
-                            Background="{StaticResource DangerBrush}"
-                            Foreground="{StaticResource DangerTextBrush}"
+                            Background="{DynamicResource DangerBrush}"
+                            Foreground="{DynamicResource DangerTextBrush}"
                             Click="ExitButton_Click"/>
                 </StackPanel>
             </Grid>
@@ -131,8 +133,8 @@
                         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                         <Setter Property="Padding" Value="0"/>
                         <Setter Property="Margin" Value="0,0,0,8"/>
-                        <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
-                        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+                        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
                         <Setter Property="BorderThickness" Value="1"/>
                         <Setter Property="Template">
                             <Setter.Value>
@@ -149,11 +151,11 @@
                         </Setter>
                         <Style.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="{StaticResource SurfaceHoverBrush}"/>
+                                <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter Property="Background" Value="{StaticResource AccentSoftBrush}"/>
-                                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                             </Trigger>
                         </Style.Triggers>
                     </Style>
@@ -164,7 +166,8 @@
                     </Style>
                     <Style x:Key="ApplyWallpaperButton" TargetType="Button"
                            BasedOn="{StaticResource {x:Type Button}}">
-                        <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                        <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}"/>
                         <Setter Property="ToolTip">
                             <Setter.Value>
                                 <Binding Path="SelectedItem.Name" ElementName="DisplayList"
@@ -196,8 +199,6 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Margin="0,0,12,0">
                         <TextBlock Text="월페이퍼" FontSize="30" FontWeight="Bold"/>
-                        <TextBlock Text="이미지·영상 파일을 여기에 끌어다 놓아 추가하세요."
-                                   Foreground="{StaticResource MutedTextBrush}" Margin="0,4,0,0"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal"
                                 HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -211,20 +212,20 @@
                         <ColumnDefinition Width="332"/>
                     </Grid.ColumnDefinitions>
                     <WrapPanel x:Name="LibraryFilterBar" VerticalAlignment="Center">
-                        <Button Content="전체" Tag="All" Click="LibraryFilter_Click" Padding="12,7" Margin="0,0,6,0" Background="{StaticResource AccentBrush}"/>
+                        <Button Content="전체" Tag="All" Click="LibraryFilter_Click" Padding="12,7" Margin="0,0,6,0" Background="{DynamicResource AccentBrush}" Foreground="{DynamicResource AccentTextBrush}"/>
                         <Button Content="이미지" Tag="Image" Click="LibraryFilter_Click" Padding="12,7" Margin="0,0,6,0"/>
                         <Button Content="영상" Tag="Video" Click="LibraryFilter_Click" Padding="12,7" Margin="0,0,6,0"/>
                         <Button Content="GIF" Tag="Gif" Click="LibraryFilter_Click" Padding="12,7" Margin="0,0,6,0"/>
-                        <TextBlock x:Name="LibraryFilterLabel" Text="0개" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBlock x:Name="LibraryFilterLabel" Text="0개" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource MutedTextBrush}"/>
                     </WrapPanel>
                     <Grid Grid.Column="1" Margin="8,0,0,0">
                         <TextBox x:Name="LibrarySearchBox" TextChanged="LibrarySearchBox_TextChanged"
-                                 Background="{StaticResource SurfaceBrush}" Foreground="{StaticResource TextBrush}"
-                                 BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="9,7"
+                                 Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource TextBrush}"
+                                 BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="9,7"
                                  VerticalContentAlignment="Center" ToolTip="이름으로 검색"
                                  AutomationProperties.Name="월페이퍼 이름 검색"/>
                         <TextBlock Text="이름 검색" Margin="10,0" VerticalAlignment="Center"
-                                   Foreground="{StaticResource MutedTextBrush}" IsHitTestVisible="False">
+                                   Foreground="{DynamicResource MutedTextBrush}" IsHitTestVisible="False">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                                     <Setter Property="Visibility" Value="Collapsed"/>
@@ -258,9 +259,9 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <Border Width="92" Height="60" CornerRadius="7" Background="{StaticResource AccentSoftBrush}" HorizontalAlignment="Left">
+                                    <Border Width="92" Height="60" CornerRadius="7" Background="{DynamicResource AccentSoftBrush}" HorizontalAlignment="Left">
                                         <Grid>
-                                            <TextBlock Text="{Binding KindLabel}" Foreground="{StaticResource MutedTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding KindLabel}" Foreground="{DynamicResource MutedTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center">
                                                 <TextBlock.Style>
                                                     <Style TargetType="TextBlock">
                                                         <Setter Property="Visibility" Value="Collapsed"/>
@@ -279,8 +280,8 @@
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,10,0">
                                         <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"
                                                    FontSize="15" FontWeight="SemiBold"/>
-                                        <TextBlock Text="{Binding KindLabel}" Margin="0,4,0,0" Foreground="{StaticResource MutedTextBrush}" FontSize="11"/>
-                                        <TextBlock Text="{Binding VideoRangeLabel}" TextTrimming="CharacterEllipsis" FontSize="11" Foreground="{StaticResource MutedTextBrush}"/>
+                                        <TextBlock Text="{Binding KindLabel}" Margin="0,4,0,0" Foreground="{DynamicResource MutedTextBrush}" FontSize="11"/>
+                                        <TextBlock Text="{Binding VideoRangeLabel}" TextTrimming="CharacterEllipsis" FontSize="11" Foreground="{DynamicResource MutedTextBrush}"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                         <Button Content="이름 변경" Click="RenameWallpaperButton_Click" Tag="{Binding}"
@@ -336,7 +337,7 @@
                             <TextBlock Text="적용할 디스플레이" FontWeight="SemiBold"/>
                         </StackPanel>
                         <Button Grid.Column="1" Content="모두 중지" Click="StopAllButton_Click"
-                                Padding="10,5" Background="{StaticResource DangerBrush}" ToolTip="모든 디스플레이의 월페이퍼를 중지합니다."/>
+                                Padding="10,5" Background="{DynamicResource DangerBrush}" Foreground="{DynamicResource DangerTextBrush}" ToolTip="모든 디스플레이의 월페이퍼를 중지합니다."/>
                     </Grid>
                     <ListBox x:Name="DisplayList" Grid.Row="1" Height="74" SelectionMode="Single"
                              SelectionChanged="DisplayList_SelectionChanged"
@@ -368,7 +369,7 @@
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="12"
                                                    TextTrimming="CharacterEllipsis" ToolTip="{Binding}"/>
-                                        <TextBlock Grid.Column="1" Text="주 화면" FontSize="10" Foreground="{StaticResource AccentBrush}" Margin="6,1,0,0">
+                                        <TextBlock Grid.Column="1" Text="주 화면" FontSize="10" Foreground="{DynamicResource AccentBrush}" Margin="6,1,0,0">
                                             <TextBlock.Style>
                                                 <Style TargetType="TextBlock">
                                                     <Setter Property="Visibility" Value="Collapsed"/>
@@ -381,7 +382,7 @@
                                             </TextBlock.Style>
                                         </TextBlock>
                                         <TextBlock Grid.Column="2" Text="{Binding WallpaperStatusLabel}" FontSize="10"
-                                                   Foreground="{StaticResource MutedTextBrush}" Margin="8,1,0,0"/>
+                                                   Foreground="{DynamicResource MutedTextBrush}" Margin="8,1,0,0"/>
                                     </Grid>
                                     <Grid Grid.Row="1" Margin="0,4,0,0">
                                         <Grid.ColumnDefinitions>
@@ -405,14 +406,14 @@
                                             </Button.Style>
                                         </Button>
                                         <Button Content="중지" Tag="{Binding}" Click="DisplayStopButton_Click"
-                                                IsEnabled="{Binding HasAssignedWallpaper}" Padding="8,3" FontSize="10" Background="{StaticResource DangerBrush}"/>
+                                                IsEnabled="{Binding HasAssignedWallpaper}" Padding="8,3" FontSize="10" Background="{DynamicResource DangerBrush}" Foreground="{DynamicResource DangerTextBrush}"/>
                                     </StackPanel>
                                     </Grid>
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
-                    <TextBlock Grid.Row="1" Text="연결된 디스플레이 없음" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{StaticResource MutedTextBrush}">
+                    <TextBlock Grid.Row="1" Text="연결된 디스플레이 없음" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{DynamicResource MutedTextBrush}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed"/>
@@ -425,7 +426,7 @@
                         </TextBlock.Style>
                     </TextBlock>
                     <Border Grid.Row="2" Margin="0,8,0,0" Padding="12,10" CornerRadius="10"
-                            Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                            Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                         <Border.Style>
                             <Style TargetType="Border">
                                 <Style.Triggers>
@@ -440,7 +441,7 @@
                         </Border.Style>
                         <StackPanel>
                             <TextBlock Text="{Binding SelectedItem.Name, ElementName=DisplayList, StringFormat={}{0} · 화면·소리 설정, TargetNullValue=디스플레이를 선택하세요, FallbackValue=디스플레이를 선택하세요}"
-                                       Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,8"/>
+                                       Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,8"/>
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="160"/>
@@ -473,7 +474,7 @@
                     </Border>
                 </Grid>
 
-                <Border Grid.Row="4" Margin="0,12,0,0" Padding="12,10" CornerRadius="10" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                <Border Grid.Row="4" Margin="0,12,0,0" Padding="12,10" CornerRadius="10" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -488,13 +489,13 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{Binding SelectedItem.Name, ElementName=LibraryList, TargetNullValue=미선택, FallbackValue=미선택}"
                                            TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedItem.Name, ElementName=LibraryList}" FontWeight="SemiBold"/>
-                                <TextBlock Grid.Column="1" Text=" → " Foreground="{StaticResource MutedTextBrush}" Margin="8,0"/>
+                                <TextBlock Grid.Column="1" Text=" → " Foreground="{DynamicResource MutedTextBrush}" Margin="8,0"/>
                                 <TextBlock Grid.Column="2" Text="{Binding SelectedItem.Name, ElementName=DisplayList, TargetNullValue=미선택, FallbackValue=미선택}"
-                                           MaxWidth="140" TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedItem.Name, ElementName=DisplayList}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
+                                           MaxWidth="140" TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedItem.Name, ElementName=DisplayList}" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold"/>
                             </Grid>
                             <TextBlock x:Name="HomeStatusText" Text=""
                                        Margin="0,4,0,0" FontSize="11" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
-                                       Foreground="{StaticResource MutedTextBrush}">
+                                       Foreground="{DynamicResource MutedTextBrush}">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                                         <Style.Triggers>
@@ -540,7 +541,7 @@
                 <ScrollViewer x:Name="WidgetsScrollViewer" Grid.Row="2"
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel>
-                        <Border Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="18" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                        <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="12" Padding="18" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                             <StackPanel>
                                 <Grid Margin="0,0,0,12">
                                     <TextBlock Text="배치" FontSize="16" FontWeight="SemiBold"/>
@@ -559,8 +560,8 @@
                                         <RowDefinition Height="42"/>
                                         <RowDefinition Height="42"/>
                                     </Grid.RowDefinitions>
-                                    <TextBlock Grid.Column="1" Text="위치" Foreground="{StaticResource MutedTextBrush}" FontSize="11"/>
-                                    <TextBlock Grid.Column="3" Text="디스플레이" Foreground="{StaticResource MutedTextBrush}" FontSize="11"/>
+                                    <TextBlock Grid.Column="1" Text="위치" Foreground="{DynamicResource MutedTextBrush}" FontSize="11"/>
+                                    <TextBlock Grid.Column="3" Text="디스플레이" Foreground="{DynamicResource MutedTextBrush}" FontSize="11"/>
                                     <CheckBox x:Name="ClockWidgetCheckBox" Grid.Row="1" Content="시계" VerticalAlignment="Center"
                                               Checked="WidgetCheckBox_Changed" Unchecked="WidgetCheckBox_Changed"/>
                                     <ComboBox x:Name="ClockAnchorComboBox" Grid.Row="1" Grid.Column="1" Tag="Clock" VerticalAlignment="Center"
@@ -578,20 +579,18 @@
                                     <CheckBox x:Name="SystemLockCheckBox" Grid.Row="2" Grid.Column="4" Content="Lock" Tag="SystemInfo" Margin="12,0,0,0" VerticalAlignment="Center"
                                               Checked="WidgetLock_Changed" Unchecked="WidgetLock_Changed"/>
                                 </Grid>
-                                <TextBlock Text="드래그로 이동 · 잡은 채 Delete로 미표시 · ↘ 크기 조절 · 우클릭 Lock · Alt+우클릭 Unlock"
-                                           Foreground="{StaticResource MutedTextBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0"/>
+
                             </StackPanel>
                         </Border>
 
-                        <Border Margin="0,16,0,0" Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="18" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                        <Border Margin="0,16,0,0" Background="{DynamicResource SurfaceBrush}" CornerRadius="12" Padding="18" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                             <StackPanel>
                                 <TextBlock Text="시스템 정보 · SysDash" FontSize="18" FontWeight="SemiBold"/>
-                                <TextBlock Text="CPU·GPU·RAM은 최근 60회 측정 추이, 디스크는 사용량 막대로 표시합니다."
-                                           Foreground="{StaticResource MutedTextBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,16"/>
+
                                 <Grid>
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="216"/><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                     <StackPanel>
-                                        <Border x:Name="SystemInfoPreviewBackdrop" Background="{StaticResource PreviewBrush}" CornerRadius="6" Padding="8">
+                                        <Border x:Name="SystemInfoPreviewBackdrop" Background="{DynamicResource PreviewBrush}" CornerRadius="6" Padding="8">
                                             <Grid>
                                                 <ContentControl x:Name="SystemInfoPreview" HorizontalContentAlignment="Center">
                                                     <ContentControl.LayoutTransform><ScaleTransform ScaleX="0.63" ScaleY="0.63"/></ContentControl.LayoutTransform>
@@ -600,7 +599,7 @@
                                                            TextWrapping="Wrap" Margin="8" FontSize="11" Foreground="White"/>
                                             </Grid>
                                         </Border>
-                                        <TextBlock Text="미리 보기 · 예시 수치" Foreground="{StaticResource MutedTextBrush}" FontSize="10" HorizontalAlignment="Center" Margin="0,7,0,0"/>
+                                        <TextBlock Text="미리 보기 · 예시 수치" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" HorizontalAlignment="Center" Margin="0,7,0,0"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="2">
                                         <TextBlock Text="표시 항목" FontWeight="SemiBold"/>
@@ -613,21 +612,21 @@
                                         </WrapPanel>
                                         <WrapPanel Margin="0,0,0,8">
                                             <TextBlock Text="강조색" Width="60" VerticalAlignment="Center"/>
-                                            <Border x:Name="SystemAccentSwatch" Width="24" Height="24" CornerRadius="4" Margin="0,0,8,0" BorderBrush="{StaticResource AccentBorderBrush}" BorderThickness="1"/>
-                                            <TextBox x:Name="SystemAccentColorTextBox" Width="90" MaxLength="7" VerticalContentAlignment="Center" ToolTip="#RRGGBB 색상 코드"/>
+                                            <Border x:Name="SystemAccentSwatch" Width="24" Height="24" CornerRadius="4" Margin="0,0,8,0" BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1"/>
+                                            <TextBox x:Name="SystemAccentColorTextBox" Width="106" MaxLength="7" VerticalContentAlignment="Center" ToolTip="#RRGGBB 색상 코드"/>
                                             <Button Content="선택…" Tag="Accent" Click="ChooseSystemColor_Click" Padding="10,5" Margin="8,0,0,0"/>
                                         </WrapPanel>
                                         <WrapPanel Margin="0,0,0,8">
                                             <TextBlock Text="글자색" Width="60" VerticalAlignment="Center"/>
-                                            <Border x:Name="SystemTextSwatch" Width="24" Height="24" CornerRadius="4" Margin="0,0,8,0" BorderBrush="{StaticResource AccentBorderBrush}" BorderThickness="1"/>
-                                            <TextBox x:Name="SystemTextColorTextBox" Width="90" MaxLength="7" VerticalContentAlignment="Center" ToolTip="#RRGGBB 색상 코드"/>
+                                            <Border x:Name="SystemTextSwatch" Width="24" Height="24" CornerRadius="4" Margin="0,0,8,0" BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1"/>
+                                            <TextBox x:Name="SystemTextColorTextBox" Width="106" MaxLength="7" VerticalContentAlignment="Center" ToolTip="#RRGGBB 색상 코드"/>
                                             <Button Content="선택…" Tag="Text" Click="ChooseSystemColor_Click" Padding="10,5" Margin="8,0,0,0"/>
                                         </WrapPanel>
                                         <StackPanel Orientation="Horizontal" Margin="60,0,0,8">
                                             <Button Content="색상 적용" Click="ApplySystemColors_Click" Padding="10,5"/>
                                             <Button Content="기본값" Click="ResetSystemAppearance_Click" Padding="10,5" Margin="8,0,0,0"/>
                                         </StackPanel>
-                                        <TextBlock x:Name="SystemColorStatusText" Foreground="{StaticResource WarningBrush}" FontSize="11" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="SystemColorStatusText" Foreground="{DynamicResource WarningBrush}" FontSize="11" TextWrapping="Wrap"/>
                                         <WrapPanel Margin="0,6,0,8">
                                             <TextBlock Text="크기" Width="110" VerticalAlignment="Center"/>
                                             <ComboBox x:Name="SystemScaleComboBox" Width="150" SelectionChanged="SystemScale_Changed"/>
@@ -641,11 +640,10 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Margin="0,16,0,0" Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="18" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                        <Border Margin="0,16,0,0" Background="{DynamicResource SurfaceBrush}" CornerRadius="12" Padding="18" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                             <StackPanel>
                                 <TextBlock Text="스티커" FontSize="18" FontWeight="SemiBold"/>
-                                <TextBlock Text="아래 이미지를 눌러 붙이세요. 드래그로 이동하고 ↘ 손잡이로 크기, ↻ 손잡이로 회전을 조절합니다."
-                                           TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" Margin="0,6,0,14"/>
+
                                 <ScrollViewer MaxHeight="280" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <ItemsControl x:Name="StickerGallery">
                                     <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
@@ -661,7 +659,7 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
                                 </ScrollViewer>
-                                <TextBlock x:Name="StickerEmptyHint" Text="아직 붙인 스티커가 없습니다." Foreground="{StaticResource MutedTextBrush}" Margin="0,12,0,0"/>
+                                <TextBlock x:Name="StickerEmptyHint" Text="스티커 없음" Foreground="{DynamicResource MutedTextBrush}" Margin="0,12,0,0"/>
                                 <ListBox x:Name="StickerInstanceList" MaxHeight="160" Margin="0,12,0,12"
                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                          SelectionChanged="StickerInstanceList_SelectionChanged">
@@ -698,26 +696,24 @@
                                         <Button Content="크기·회전 적용" Margin="12,0,0,0" Padding="10,5" Click="ApplyStickerTransform_Click"/>
                                     </WrapPanel>
                                 </StackPanel>
-                                <TextBlock x:Name="StickerStatusText" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap"/>
-                                <TextBlock Text="목록 위쪽의 스티커가 앞에 표시됩니다. 우클릭으로 Lock, Alt+우클릭으로 Unlock합니다. 전체 Lock은 스티커에도 적용됩니다."
-                                           TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Margin="0,12,0,0"/>
+                                <TextBlock x:Name="StickerStatusText" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
 
-                        <Border Margin="0,16,0,0" Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="18" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                        <Border Margin="0,16,0,0" Background="{DynamicResource SurfaceBrush}" CornerRadius="12" Padding="18" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                             <StackPanel>
                                 <TextBlock Text="시계 디자인" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,14"/>
                                 <WrapPanel Margin="0,0,0,12">
                                     <TextBlock Text="시계 색상" VerticalAlignment="Center" Margin="0,0,12,0"/>
                                     <Border x:Name="ClockColorSwatch" Width="26" Height="26" CornerRadius="6"
-                                            BorderBrush="{StaticResource AccentBorderBrush}" BorderThickness="1" Margin="0,0,8,0"/>
-                                    <TextBox x:Name="ClockColorTextBox" Width="100" MaxLength="7" Text="#FFFFFF"
+                                            BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1" Margin="0,0,8,0"/>
+                                    <TextBox x:Name="ClockColorTextBox" Width="106" MaxLength="7" Text="#FFFFFF"
                                              VerticalContentAlignment="Center" ToolTip="#RRGGBB 색상 코드"/>
                                     <Button Content="적용" Click="ApplyClockColor_Click" Padding="12,5" Margin="8,0,0,0"/>
                                     <Button Content="색상 선택…" Click="ChooseClockColor_Click" Padding="12,5" Margin="8,0,0,0"/>
                                     <Button Content="기본 색상" Click="ResetClockColor_Click" Padding="12,5" Margin="8,0,0,0"/>
                                 </WrapPanel>
-                                <TextBlock x:Name="ClockColorStatusText" Foreground="{StaticResource WarningBrush}" FontSize="11" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="ClockColorStatusText" Foreground="{DynamicResource WarningBrush}" FontSize="11" TextWrapping="Wrap"/>
                                 <ListBox x:Name="ClockStyleList" SelectionMode="Single"
                                          SelectionChanged="ClockStyleList_SelectionChanged"
                                          ScrollViewer.VerticalScrollBarVisibility="Disabled"
@@ -734,15 +730,15 @@
                                             <Setter Property="Template">
                                                 <Setter.Value>
                                                     <ControlTemplate TargetType="ListBoxItem">
-                                                        <Border x:Name="ClockCard" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="2" CornerRadius="10">
+                                                        <Border x:Name="ClockCard" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="2" CornerRadius="10">
                                                             <ContentPresenter/>
                                                         </Border>
                                                         <ControlTemplate.Triggers>
                                                             <Trigger Property="IsSelected" Value="True">
-                                                                <Setter TargetName="ClockCard" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                                                <Setter TargetName="ClockCard" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                                                             </Trigger>
                                                             <Trigger Property="IsMouseOver" Value="True">
-                                                                <Setter TargetName="ClockCard" Property="Background" Value="{StaticResource SurfaceHoverBrush}"/>
+                                                                <Setter TargetName="ClockCard" Property="Background" Value="{DynamicResource SurfaceHoverBrush}"/>
                                                             </Trigger>
                                                         </ControlTemplate.Triggers>
                                                     </ControlTemplate>
@@ -785,19 +781,15 @@
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel>
                         <Border Margin="0,0,0,0"
-                                Background="{StaticResource SurfaceBrush}"
+                                Background="{DynamicResource SurfaceBrush}"
                                 CornerRadius="12"
-                                Padding="22" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                                Padding="22" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                             <StackPanel>
                                 <Grid>
                                     <StackPanel>
                                         <TextBlock Text="Another Surface Dock"
                                                    FontSize="16"
                                                    FontWeight="SemiBold"/>
-                                        <TextBlock Text="고정 앱과 실행 중인 창을 하단 중앙에서 실행·전환합니다."
-                                                   Margin="0,5,0,0"
-                                                   Foreground="{StaticResource MutedTextBrush}"
-                                                   FontSize="11"/>
                                     </StackPanel>
                                     <CheckBox x:Name="DockEnabledCheckBox"
                                               HorizontalAlignment="Right"
@@ -840,18 +832,14 @@
                                               Grid.Column="4"
                                               SelectionChanged="DockSettings_Changed"/>
                                 </Grid>
-                                <TextBlock Text="Dock은 일반 앱 뒤로 내려갑니다. 필요할 때 Alt + `(숫자 1 왼쪽 키)로 앞으로 불러올 수 있습니다. 작업표시줄 표시를 끄면 Another Surface 실행 중 숨겨지고 종료·비정상 종료 감지 시 복원됩니다."
-                                           Margin="0,13,0,0"
-                                           TextWrapping="Wrap"
-                                           Foreground="{StaticResource WarningBrush}"
-                                           FontSize="11"/>
+
                             </StackPanel>
                         </Border>
 
                         <Border Margin="0,16,0,12"
-                                Background="{StaticResource SurfaceBrush}"
+                                Background="{DynamicResource SurfaceBrush}"
                                 CornerRadius="12"
-                                Padding="22" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                                Padding="22" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                             <StackPanel>
                                 <Grid>
                                     <StackPanel>
@@ -859,9 +847,8 @@
                                                    FontSize="16"
                                                    FontWeight="SemiBold"/>
                                         <TextBlock x:Name="HotkeyStatusText"
-                                                   Text="Dock에서 드래그해 순서를 바꾸고, 우클릭해 고정하거나 제거할 수 있습니다."
                                                    Margin="0,6,0,0"
-                                                   Foreground="{StaticResource MutedTextBrush}"
+                                                   Foreground="{DynamicResource MutedTextBrush}"
                                                    FontSize="12"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal"
@@ -876,20 +863,14 @@
                                                 Margin="0,0,8,0"/>
                                         <Button Content="+ 대상 추가"
                                                 Click="AddQuickSlotButton_Click"
-                                                Background="{StaticResource AccentBrush}"/>
+                                                Background="{DynamicResource AccentBrush}" Foreground="{DynamicResource AccentTextBrush}"/>
                                     </StackPanel>
                                 </Grid>
 
-                                    <TextBlock Text="기존 퀵슬롯 앱은 Dock으로 이전됩니다. 실행 중인 앱은 우클릭해 고정하고, 고정 앱은 우클릭해 Dock에서 제거할 수 있습니다."
-                                           Margin="0,15,0,12"
-                                           TextWrapping="Wrap"
-                                           Foreground="{StaticResource MutedTextBrush}"
-                                           FontSize="12"/>
                                 <TextBlock x:Name="KnownAppsStatusText"
-                                               Text="설치된 주요 앱을 찾아 Dock 고정 목록에 추가합니다."
                                            Margin="0,-5,0,12"
                                            TextWrapping="Wrap"
-                                           Foreground="{StaticResource AccentBrush}"
+                                           Foreground="{DynamicResource AccentBrush}"
                                            FontSize="11"/>
 
                                 <Grid Margin="0,0,0,12"
@@ -914,33 +895,28 @@
                                                Grid.Column="3"
                                                Margin="12,0,0,0"
                                                VerticalAlignment="Center"
-                                               Text="그룹 위치는 드래그가 끝날 때마다 저장됩니다."
                                                TextTrimming="CharacterEllipsis"
-                                               Foreground="{StaticResource MutedTextBrush}"
+                                               Foreground="{DynamicResource MutedTextBrush}"
                                                FontSize="11"/>
                                 </Grid>
 
                                 <Border Margin="0,0,0,12"
                                         Padding="13"
                                         CornerRadius="9"
-                                        Background="{StaticResource InputBrush}"
-                                        BorderBrush="{StaticResource BorderBrush}"
+                                        Background="{DynamicResource InputBrush}"
+                                        BorderBrush="{DynamicResource BorderBrush}"
                                         BorderThickness="1">
                                     <StackPanel>
                                         <TextBlock Text="Dock 기본 항목"
                                                    FontWeight="SemiBold"/>
-                                        <TextBlock Text="Dock에 고정할 Windows 항목을 선택합니다. 휴지통은 상태가 자동 갱신되며 Dock에서 우클릭해 비울 수 있습니다."
-                                                   Margin="0,4,0,10"
-                                                   TextWrapping="Wrap"
-                                                   Foreground="{StaticResource MutedTextBrush}"
-                                                   FontSize="11"/>
+
                                         <ItemsControl x:Name="SystemShortcutList">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
                                                     <Border Margin="0,3,0,0"
                                                             Padding="9"
                                                             CornerRadius="7"
-                                                            Background="{StaticResource SurfaceHoverBrush}">
+                                                            Background="{DynamicResource SurfaceHoverBrush}">
                                                         <Grid>
                                                             <Grid.ColumnDefinitions>
                                                                 <ColumnDefinition Width="170"/>
@@ -957,7 +933,7 @@
                                                                        Margin="12,0"
                                                                        VerticalAlignment="Center"
                                                                        TextTrimming="CharacterEllipsis"
-                                                                       Foreground="{StaticResource MutedTextBrush}"
+                                                                       Foreground="{DynamicResource MutedTextBrush}"
                                                                        FontSize="10"
                                                                        ToolTip="{Binding CustomIconPath}"/>
                                                             <StackPanel Grid.Column="2"
@@ -984,7 +960,7 @@
                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                                     <ListBox.ItemTemplate>
                                         <DataTemplate>
-                                            <Border Background="{StaticResource InputBrush}"
+                                            <Border Background="{DynamicResource InputBrush}"
                                                     CornerRadius="8"
                                                     Padding="12">
                                                 <Grid>
@@ -997,13 +973,12 @@
                                                     <Border Width="30"
                                                             Height="30"
                                                             CornerRadius="6"
-                                                            Background="{StaticResource AccentSoftBrush}">
+                                                            Background="{DynamicResource AccentSoftBrush}">
                                                         <TextBlock Text="{Binding Slot}"
                                                                    HorizontalAlignment="Center"
                                                                    VerticalAlignment="Center"
-                                                                   FontFamily="Consolas"
                                                                    FontWeight="Bold"
-                                                                   Foreground="{StaticResource AccentBrush}"/>
+                                                                   Foreground="{DynamicResource AccentBrush}"/>
                                                     </Border>
                                                     <StackPanel Grid.Column="1"
                                                                 Margin="5,0,12,0"
@@ -1013,13 +988,13 @@
                                                         <TextBlock Text="{Binding GroupName}"
                                                                    Visibility="Collapsed"
                                                                    Margin="0,2,0,0"
-                                                                   Foreground="{StaticResource AccentBrush}"
+                                                                   Foreground="{DynamicResource AccentBrush}"
                                                                    FontSize="10"
                                                                    FontWeight="SemiBold"/>
                                                         <TextBlock Text="{Binding TargetPath}"
                                                                    Margin="0,3,0,0"
                                                                    TextTrimming="CharacterEllipsis"
-                                                                   Foreground="{StaticResource MutedTextBrush}"
+                                                                   Foreground="{DynamicResource MutedTextBrush}"
                                                                    FontSize="11"/>
                                                     </StackPanel>
                                                     <CheckBox Grid.Column="2"
@@ -1062,22 +1037,23 @@
                     <RowDefinition Height="22"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                <StackPanel>
-                                <TextBlock Text="설정" FontSize="30" FontWeight="Bold"/>
-                                <TextBlock Text="재생 설정은 PC에 로컬로 저장됩니다."
-                               Margin="0,7,0,0"
-                               Foreground="{StaticResource MutedTextBrush}"/>
-                    <TextBlock Text="{Binding SelectedItem.Name, ElementName=DisplayList, StringFormat=영상 최적화 대상: {0}, TargetNullValue=디스플레이를 선택하세요, FallbackValue=디스플레이를 선택하세요}"
-                               Margin="0,7,0,0" Foreground="{StaticResource AccentBrush}"/>
-                </StackPanel>
+                <TextBlock Text="설정" FontSize="30" FontWeight="Bold"/>
 
                 <Border Grid.Row="2"
-                        Background="{StaticResource SurfaceBrush}"
+                        Background="{DynamicResource SurfaceBrush}"
                         CornerRadius="12"
-                        Padding="24" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                        Padding="24" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
                                   HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Margin="0,0,12,0">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                            <TextBlock Text="실행기 테마" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                            <ComboBox x:Name="ThemeSelector" AutomationProperties.Name="실행기 테마" Width="132"
+                                      SelectionChanged="ThemeSelector_SelectionChanged">
+                                <ComboBoxItem Content="라이트"/>
+                                <ComboBoxItem Content="다크"/>
+                            </ComboBox>
+                        </StackPanel>
                         <StackPanel>
                             <StackPanel.Style>
                                 <Style TargetType="StackPanel">
@@ -1092,11 +1068,6 @@
                                   Content="영상 GPU 사용량 자동 최적화"
                                   Checked="OptimizeVideoCheckBox_Changed"
                                   Unchecked="OptimizeVideoCheckBox_Changed"/>
-                        <TextBlock Text="원본은 보존하고 디스플레이 해상도에 맞는 30fps H.264 재생 캐시를 사용합니다. 첫 적용 때만 변환 시간이 필요할 수 있습니다."
-                                   Margin="24,6,0,0"
-                                   Foreground="{StaticResource MutedTextBrush}"
-                                   FontSize="11"
-                                   TextWrapping="Wrap"/>
                         </StackPanel>
 
                         <CheckBox x:Name="RestoreCheckBox"
@@ -1110,11 +1081,6 @@
                                   Margin="0,12,0,0"
                                   Checked="LaunchAtLoginCheckBox_Changed"
                                   Unchecked="LaunchAtLoginCheckBox_Changed"/>
-
-                                    <TextBlock Text="설정과 로그는 이 컴퓨터 밖으로 전송되지 않습니다."
-                                   Margin="0,28,0,0"
-                                   Foreground="{StaticResource MutedTextBrush}"
-                                   FontSize="12"/>
                     </StackPanel>
                     </ScrollViewer>
                 </Border>

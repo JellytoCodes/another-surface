@@ -1,5 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+*.pdf binary
+*.ttf binary
 
 # Preserve published bytes for BuildInfo SHA-256 verification.
 artifacts/** -text whitespace=cr-at-eol

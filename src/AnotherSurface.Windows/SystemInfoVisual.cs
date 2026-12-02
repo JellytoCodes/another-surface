@@ -5,7 +5,6 @@ using System.Windows.Media;
 using AnotherSurface.Core;
 using Color = System.Windows.Media.Color;
 using ColorConverter = System.Windows.Media.ColorConverter;
-using FontFamily = System.Windows.Media.FontFamily;
 using Point = System.Windows.Point;
 using ShapePath = System.Windows.Shapes.Path;
 
@@ -81,7 +80,7 @@ public sealed class SystemInfoVisual : Border
         Child = new Viewbox { Width = ChartWidth * settings.Scale, Stretch = Stretch.Uniform, Child = rows };
         Padding = new Thickness(16 * settings.Scale);
         Width = NaturalWidth * settings.Scale;
-        System.Windows.Documents.TextElement.SetFontFamily(this, new FontFamily("Segoe UI"));
+        System.Windows.Documents.TextElement.SetFontFamily(this, AppTypography.Family);
         UseLayoutRounding = true;
     }
 

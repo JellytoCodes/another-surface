@@ -13,7 +13,6 @@ using AnotherSurface.Core;
 using AnotherSurface.Windows;
 using WpfBrushes = System.Windows.Media.Brushes;
 using WpfColor = System.Windows.Media.Color;
-using WpfFontFamily = System.Windows.Media.FontFamily;
 using WpfSystemColors = System.Windows.SystemColors;
 
 namespace AnotherSurface.App;
@@ -1323,7 +1322,7 @@ public partial class DockWindow : Window, INotifyPropertyChanged, IDisposable
                 WpfColor.FromRgb(68, 55, 56)));
         glyph.SetValue(
             System.Windows.Controls.TextBlock.FontFamilyProperty,
-            new WpfFontFamily("Segoe UI"));
+            AppTypography.Family);
         glyph.SetValue(
             System.Windows.Controls.TextBlock.FontSizeProperty,
             15d);
@@ -1615,7 +1614,7 @@ public partial class DockWindow : Window, INotifyPropertyChanged, IDisposable
             BorderBrush = new SolidColorBrush(
                 WpfColor.FromRgb(130, 191, 182)),
             BorderThickness = new Thickness(1),
-            FontFamily = new WpfFontFamily("Segoe UI"),
+            FontFamily = AppTypography.Family,
             FontSize = 12
         };
         menu.Resources[WpfSystemColors.MenuBrushKey] =
@@ -1660,7 +1659,7 @@ public partial class DockWindow : Window, INotifyPropertyChanged, IDisposable
         {
             Text = title,
             Foreground = new SolidColorBrush(WpfColor.FromRgb(68, 55, 56)),
-            FontFamily = new WpfFontFamily("Segoe UI"),
+            FontFamily = AppTypography.Family,
             FontSize = 12,
             FontWeight = FontWeights.SemiBold
         };

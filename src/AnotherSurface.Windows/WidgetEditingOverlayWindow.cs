@@ -122,7 +122,7 @@ internal sealed class WidgetEditingOverlayWindow : Window
             Width = 24, Height = 24, CornerRadius = new CornerRadius(12),
             HorizontalAlignment = horizontal, VerticalAlignment = vertical,
             Background = new SolidColorBrush(Color.FromRgb(97, 80, 185)), Cursor = cursor, ToolTip = tooltip,
-            Child = new TextBlock { Text = text, Foreground = Brushes.White,
+            Child = new TextBlock { Text = text, FontFamily = AppTypography.Family, Foreground = Brushes.White,
                 HorizontalAlignment = System.Windows.HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
         };
         handle.MouseLeftButtonDown += (_, e) =>

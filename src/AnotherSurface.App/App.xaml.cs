@@ -1,5 +1,6 @@
 using System.Threading;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Threading;
@@ -19,6 +20,8 @@ public partial class App : System.Windows.Application
     private bool _showWindowPending;
     private Forms.NotifyIcon? _notifyIcon;
     private System.Drawing.Icon? _trayIcon;
+    private System.Drawing.Text.PrivateFontCollection? _trayFonts;
+    private System.Drawing.Font? _trayFont;
     private Forms.ToolStripMenuItem? _playPauseMenuItem;
     private bool _ownsMutex;
     private bool _isExiting;
@@ -36,6 +39,35 @@ public partial class App : System.Windows.Application
     private DispatcherTimer? _taskbarMaintainTimer;
     private DispatcherTimer? _previewTimer;
     private bool _skipSettingsSave;
+    private static bool _darkTheme;
+
+    public App()
+    {
+        EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
+            new RoutedEventHandler((sender, _) => ApplyTitleBarTheme((Window)sender)));
+    }
+
+    internal static void ApplyTheme(bool dark)
+    {
+        if (_darkTheme == dark) return;
+        var uri = new Uri($"pack://application:,,,/AnotherSurface;component/Themes/{(dark ? "Dark" : "Light")}.xaml");
+        Current.Resources.MergedDictionaries[0] = new ResourceDictionary { Source = uri };
+        _darkTheme = dark;
+        foreach (Window window in Current.Windows) ApplyTitleBarTheme(window);
+    }
+
+    private static void ApplyTitleBarTheme(Window window)
+    {
+        if (window.WindowStyle == WindowStyle.None) return;
+        var handle = new WindowInteropHelper(window).Handle;
+        if (handle == IntPtr.Zero) return;
+        int useDark = _darkTheme ? 1 : 0;
+        const int immersiveDarkMode = 20;
+        DwmSetWindowAttribute(handle, immersiveDarkMode, ref useDark, sizeof(int));
+    }
+
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
 
     protected override async void OnStartup(StartupEventArgs eventArgs)
     {
@@ -535,7 +567,11 @@ public partial class App : System.Windows.Application
             _trayIcon = (System.Drawing.Icon)sourceIcon.Clone();
         }
 
+        _trayFonts = new System.Drawing.Text.PrivateFontCollection();
+        _trayFonts.AddFontFile(AppTypography.FontPath);
         var menu = new Forms.ContextMenuStrip();
+        _trayFont = new System.Drawing.Font(_trayFonts.Families[0], menu.Font.Size, System.Drawing.FontStyle.Bold);
+        menu.Font = _trayFont;
         menu.Items.Add("Another Surface 열기", null, (_, _) =>
             Dispatcher.Invoke(ShowMainWindow));
         _playPauseMenuItem = new Forms.ToolStripMenuItem(
@@ -610,6 +646,8 @@ public partial class App : System.Windows.Application
             _notifyIcon = null;
         }
         _trayIcon?.Dispose();
+        _trayFont?.Dispose();
+        _trayFonts?.Dispose();
         _trayIcon = null;
 
         if (!_skipSettingsSave &&

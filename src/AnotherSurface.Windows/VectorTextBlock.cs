@@ -37,7 +37,7 @@ internal sealed class VectorTextBlock : FrameworkElement
     }
 
     internal FontFamily FontFamily { get; set; } =
-        new("Pretendard, Malgun Gothic, Segoe UI");
+        AppTypography.Family;
 
     internal double FontSize { get; set; } = 12;
 

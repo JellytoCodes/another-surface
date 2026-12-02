@@ -19,6 +19,7 @@ internal sealed class QuickSlotGroupDialog : Window
         Width = 390;
         SizeToContent = SizeToContent.Height;
         ResizeMode = ResizeMode.NoResize;
+        FontFamily = AnotherSurface.Windows.AppTypography.Family;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = (WpfBrush)FindResource("WindowBrush");
         Foreground = (WpfBrush)FindResource("TextBrush");
@@ -33,12 +34,7 @@ internal sealed class QuickSlotGroupDialog : Window
             FontSize = 16,
             FontWeight = FontWeights.SemiBold
         });
-        panel.Children.Add(new WpfTextBlock
-        {
-            Text = "예: 자주 사용, 게임, 개발",
-            Margin = new Thickness(0, 5, 0, 10),
-            Foreground = (WpfBrush)FindResource("MutedTextBrush")
-        });
+        _nameTextBox.Margin = new Thickness(0, 8, 0, 0);
         _nameTextBox.Height = 32;
         _nameTextBox.MaxLength = 32;
         _nameTextBox.Padding = new Thickness(8, 4, 8, 4);
@@ -62,6 +58,7 @@ internal sealed class QuickSlotGroupDialog : Window
             Content = "만들기",
             IsDefault = true,
             MinWidth = 78,
+            Foreground = (WpfBrush)FindResource("AccentTextBrush"),
             Background = (WpfBrush)FindResource("AccentBrush")
         };
         createButton.Click += (_, _) =>

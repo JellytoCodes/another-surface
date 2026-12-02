@@ -1,5 +1,7 @@
 <Window x:Class="AnotherSurface.App.DockWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        FontFamily="{x:Static win:AppTypography.Family}"
+        xmlns:win="clr-namespace:AnotherSurface.Windows;assembly=AnotherSurface.Windows"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Another Surface Dock"
         AllowsTransparency="False"
@@ -141,8 +143,8 @@
             Margin="10"
             Padding="8,2"
             CornerRadius="22"
-            Background="{StaticResource DockSurfaceBrush}"
-            BorderBrush="{StaticResource DockBorderBrush}"
+            Background="{DynamicResource DockSurfaceBrush}"
+            BorderBrush="{DynamicResource DockBorderBrush}"
             BorderThickness="1">
         <Border.Effect>
             <DropShadowEffect BlurRadius="22"

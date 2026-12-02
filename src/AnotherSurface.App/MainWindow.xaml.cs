@@ -82,7 +82,9 @@ public partial class MainWindow : Window
         WindowsSystemEventMonitor systemEventMonitor,
         WindowsStartupRegistrationService startupRegistrationService)
     {
+        App.ApplyTheme(settings.UseDarkTheme);
         InitializeComponent();
+        ThemeSelector.SelectedIndex = settings.UseDarkTheme ? 1 : 0;
         VersionText.Text = typeof(App).Assembly.GetName().Version?.ToString(3);
         _quickSlotRuntimeTimer = new DispatcherTimer(
             DispatcherPriority.Background)
@@ -798,8 +800,9 @@ public partial class MainWindow : Window
         _libraryFilter = filter;
         foreach (var button in LibraryFilterBar.Children.OfType<WpfButton>())
         {
-            button.Background = (System.Windows.Media.Brush)FindResource(
-                Equals(button.Tag, filter) ? "AccentBrush" : "SurfaceBrush");
+            bool selected = Equals(button.Tag, filter);
+            button.SetResourceReference(WpfButton.BackgroundProperty, selected ? "AccentBrush" : "SurfaceBrush");
+            button.SetResourceReference(WpfButton.ForegroundProperty, selected ? "AccentTextBrush" : "TextBrush");
         }
         RefreshLibraryFilter();
     }
@@ -1462,6 +1465,14 @@ public partial class MainWindow : Window
             if (FindVisualChild<T>(child) is { } nested) return nested;
         }
         return null;
+    }
+
+    private async void ThemeSelector_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_initialized || ThemeSelector.SelectedIndex < 0) return;
+        _settings.UseDarkTheme = ThemeSelector.SelectedIndex == 1;
+        App.ApplyTheme(_settings.UseDarkTheme);
+        await SaveSettingsAsync();
     }
 
     private async void FitComboBox_SelectionChanged(

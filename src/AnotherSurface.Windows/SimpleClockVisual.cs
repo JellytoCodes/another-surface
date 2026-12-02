@@ -7,7 +7,6 @@ using System.Windows.Shapes;
 using AnotherSurface.Core;
 using Brush = System.Windows.Media.Brush;
 using Color = System.Windows.Media.Color;
-using FontFamily = System.Windows.Media.FontFamily;
 
 namespace AnotherSurface.Windows;
 
@@ -64,13 +63,12 @@ public sealed class SimpleClockVisual : Canvas
                 break;
             case ClockStyle.DigitalStacked:
                 // Keep a stable frame as the digits change, with room for their shadow.
-                _primary = AddText(88, FontWeights.Bold, 0, -23, Width, 110);
-                _secondary = AddText(88, FontWeights.Bold, 0, 60, Width, 110);
+                _primary = AddText(80, FontWeights.Bold, 0, -5, Width, 97);
+                _secondary = AddText(80, FontWeights.Bold, 0, 76, Width, 97);
                 _date = AddText(10, FontWeights.Normal, 0, 171, Width, 17, _secondaryForeground);
                 break;
             case ClockStyle.DigitalMono:
                 _primary = AddText(69, FontWeights.Normal, 5, 55, 310, 93);
-                _primary.FontFamily = new FontFamily("Consolas");
                 _date = AddText(11, FontWeights.Normal, 20, 139, 280, 22, _secondaryForeground);
                 break;
         }
@@ -200,8 +198,8 @@ public sealed class SimpleClockVisual : Canvas
             Width = width,
             Height = height,
             FontSize = size,
+            FontFamily = AppTypography.Family,
             FontWeight = weight,
-            FontFamily = new FontFamily("Segoe UI"),
             Foreground = foreground ?? _foreground,
             TextAlignment = TextAlignment.Center,
             TextWrapping = TextWrapping.NoWrap

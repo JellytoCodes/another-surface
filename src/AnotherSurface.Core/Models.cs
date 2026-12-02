@@ -747,6 +747,7 @@ public sealed class AppSettings
     [JsonPropertyName("Notes"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string[]? LegacyNotes { get; set; }
     public bool ShowMemoCharacter { get; set; } = true;
+    public bool UseDarkTheme { get; set; }
     public bool RestoreOnStartup { get; set; } = true;
     public bool LaunchAtWindowsLogin { get; set; }
 

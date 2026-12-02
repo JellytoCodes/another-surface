@@ -19,6 +19,7 @@ internal sealed class WallpaperNameDialog : Window
         Width = 460;
         SizeToContent = SizeToContent.Height;
         ResizeMode = ResizeMode.NoResize;
+        FontFamily = AnotherSurface.Windows.AppTypography.Family;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = (WpfBrush)FindResource("WindowBrush");
         Foreground = (WpfBrush)FindResource("TextBrush");
@@ -48,6 +49,7 @@ internal sealed class WallpaperNameDialog : Window
         var saveButton = new WpfButton
         {
             Content = "저장", IsDefault = true, MinWidth = 78,
+            Foreground = (WpfBrush)FindResource("AccentTextBrush"),
             Background = (WpfBrush)FindResource("AccentBrush"),
             IsEnabled = !string.IsNullOrWhiteSpace(name)
         };

@@ -1,5 +1,7 @@
 <Window x:Class="AnotherSurface.App.MemoCharacterWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        FontFamily="{x:Static win:AppTypography.Family}"
+        xmlns:win="clr-namespace:AnotherSurface.Windows;assembly=AnotherSurface.Windows"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:AnotherSurface.App"
         Title="초미 메모" Width="80" Height="80" WindowStyle="None" ResizeMode="NoResize"
@@ -17,7 +19,7 @@
         </Grid>
         <Grid x:Name="Pet" Grid.Row="1" Width="80" HorizontalAlignment="Left" Background="#01FFFFFF"
               MouseLeftButtonUp="Pet_Click" Cursor="Hand" AutomationProperties.Name="초미 메모">
-            <Polygon x:Name="Tail" Visibility="Collapsed" Points="0,0 15,0 8,9" Fill="#FFFBED"
+            <Polygon x:Name="Tail" Visibility="Collapsed" Points="0,0 15,0 8,9" Fill="{DynamicResource NoteBrush}"
                      Width="15" Height="9" VerticalAlignment="Top" HorizontalAlignment="Center"/>
             <Image x:Name="Sprite" Stretch="Uniform" Margin="0,6,0,0" RenderOptions.BitmapScalingMode="HighQuality"/>
         </Grid>
